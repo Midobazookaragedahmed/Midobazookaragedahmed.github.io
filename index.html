@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070d18">
+  <title>MEGA Workflow Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at 18% 8%, #5b1d55 0%, #1b1030 42%, #060b14 100%);
+      color: #eef4ff;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -30%;
+      background: radial-gradient(circle at 80% 20%, rgba(34, 211, 238, .16), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(244, 63, 157, .18), transparent 45%);
+      animation: drift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes drift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.08); } }
+
+    .card {
+      position: relative;
+      width: min(560px, 100%);
+      padding: 46px 40px 34px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 30px;
+      background: rgba(8, 15, 27, .72);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+      text-align: center;
+    }
+    .mark {
+      width: 84px; height: 84px; margin: 0 auto 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f43f9d 0%, #8b5cf6 55%, #22d3ee 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 16px 40px rgba(139, 92, 246, .45);
+    }
+    .mark span {
+      font: 900 44px/1 "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #fff; direction: ltr; letter-spacing: 0;
+      transform: translateY(-2px);
+    }
+    .brand { font: 900 15px/1 "Segoe UI", Tahoma, Arial, sans-serif; letter-spacing: .42em; color: #8ea3bf; direction: ltr; text-transform: uppercase; }
+    h1 { margin: 22px 0 10px; font-size: 27px; font-weight: 800; letter-spacing: -.2px; }
+    p { margin: 0; color: #b7c7dc; font-size: 16px; line-height: 1.8; }
+
+    .spinner {
+      width: 46px; height: 46px; margin: 26px auto 8px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, .12);
+      border-top-color: #f43f9d;
+      border-right-color: #8b5cf6;
+      animation: spin .9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 18px; padding: 14px 30px;
+      border-radius: 14px; border: 0;
+      background: linear-gradient(135deg, #f43f9d, #8b5cf6);
+      color: #fff; font-size: 16px; font-weight: 800; text-decoration: none;
+      cursor: pointer; font-family: inherit;
+      box-shadow: 0 12px 30px rgba(244, 63, 157, .3);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(244, 63, 157, .38); }
+    .btn.ghost { background: transparent; border: 1px solid rgba(255, 255, 255, .2); box-shadow: none; color: #dbe7f6; }
+
+    .foot { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); color: #7f92ab; font-size: 13px; line-height: 1.9; }
+    .hidden { display: none !important; }
+    .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #34d399; margin-inline-end: 8px; box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark"><span>M</span></div>
+    <div class="brand">Workflow Studio</div>
+
+    <div id="loading">
+      <h1>جارٍ تحويلك إلى النظام…</h1>
+      <p>لحظة واحدة، بنفتح لك نسخة المصنع على السيرفر الشغّال.</p>
+      <div class="spinner"></div>
+      <p style="font-size:13px;color:#7f92ab"><span class="pulse"></span>اتصال آمن HTTPS</p>
+    </div>
+
+    <div id="offline" class="hidden">
+      <h1>النظام متوقف مؤقتًا</h1>
+      <p>السيرفر مش شغّال دلوقتي. جرّب تاني بعد شوية،<br>ولو استمرت المشكلة كلّم المهندس المسؤول.</p>
+      <button class="btn" onclick="location.reload()">إعادة المحاولة</button>
+    </div>
+
+    <div id="fallback" class="hidden">
+      <h1>التحويل بياخد وقت أطول</h1>
+      <p>اضغط الزر تحت عشان تفتح النظام مباشرة.</p>
+      <a id="go" class="btn" href="#">افتح الاستوديو</a>
+    </div>
+
+    <div class="foot">
+      MEGA Workflow Studio &nbsp;·&nbsp; نظام إدارة مسارات التشغيل والصور<br>
+      رابط ثابت ومجاني — بيفتح دائمًا النسخة الشغالة
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var loading = document.getElementById('loading');
+      var offline = document.getElementById('offline');
+      var fallback = document.getElementById('fallback');
+      var go = document.getElementById('go');
+
+      function showOffline() {
+        loading.classList.add('hidden');
+        fallback.classList.add('hidden');
+        offline.classList.remove('hidden');
+      }
+
+      function showFallback(url) {
+        loading.classList.add('hidden');
+        offline.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        go.href = url;
+      }
+
+      fetch('current-url.txt?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('no file');
+          return res.text();
+        })
+        .then(function (text) {
+          var url = (text || '').trim().split(/\s+/)[0];
+          if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/i.test(url)) throw new Error('bad url');
+          var target = url.replace(/\/+$/, '') + '/';
+          go.href = target;
+
+          var probe = new Image();
+          var done = false;
+          probe.onload = function () {
+            if (done) return;
+            done = true;
+            location.replace(target);
+          };
+          probe.onerror = function () {
+            if (done) return;
+            done = true;
+            showOffline();
+          };
+          probe.src = target + 'assets/favicon.png?t=' + Date.now();
+
+          setTimeout(function () {
+            if (done) return;
+            done = true;
+            showFallback(target);
+          }, 9000);
+        })
+        .catch(showOffline);
+    })();
+  </script>
+</body>
+</html>
