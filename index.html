@@ -209,6 +209,11 @@
       }
 
       function probe(base) {
+        // ngrok's free plan answers every browser request (even images) with
+        // its own HTML notice until the visitor passes it once. An image probe
+        // would therefore always fail, so go straight to the tunnel for ngrok
+        // URLs and let the visitor click through the one-time notice.
+        if (/ngrok-free\.(dev|app)/i.test(base)) return Promise.resolve(true);
         return new Promise(function (resolve) {
           var img = new Image();
           var settled = false;
