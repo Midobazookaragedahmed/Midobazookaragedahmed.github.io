@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#070d18">
   <title>MEGA Workflow Studio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta http-equiv="refresh" content="1;url=https://mega-workflow-studio.vercel.app/">
+  <script>location.replace('https://mega-workflow-studio.vercel.app/');</script>
   <style>
     * { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -18,7 +20,6 @@
       display: grid;
       place-items: center;
       padding: 24px;
-      overflow: hidden;
     }
     body::before {
       content: "";
@@ -34,7 +35,7 @@
     .card {
       position: relative;
       width: min(560px, 100%);
-      padding: 46px 40px 34px;
+      padding: 46px 40px 36px;
       border: 1px solid rgba(255, 255, 255, .13);
       border-radius: 30px;
       background: rgba(8, 15, 27, .72);
@@ -50,16 +51,16 @@
       box-shadow: 0 16px 40px rgba(139, 92, 246, .45);
     }
     .mark span {
-      font: 900 44px/1 "Segoe UI", Tahoma, Arial, sans-serif;
-      color: #fff; direction: ltr; letter-spacing: 0;
+      font: 900 40px/1 "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #fff; direction: ltr;
       transform: translateY(-2px);
     }
-    .brand { font: 900 15px/1 "Segoe UI", Tahoma, Arial, sans-serif; letter-spacing: .42em; color: #8ea3bf; direction: ltr; text-transform: uppercase; }
-    h1 { margin: 22px 0 10px; font-size: 27px; font-weight: 800; letter-spacing: -.2px; }
+    .brand { font: 900 14px/1 "Segoe UI", Tahoma, Arial, sans-serif; letter-spacing: .42em; color: #8ea3bf; direction: ltr; text-transform: uppercase; }
+    h1 { margin: 22px 0 10px; font-size: 26px; font-weight: 800; }
     p { margin: 0; color: #b7c7dc; font-size: 16px; line-height: 1.8; }
 
     .spinner {
-      width: 46px; height: 46px; margin: 26px auto 8px;
+      width: 46px; height: 46px; margin: 26px auto 10px;
       border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, .12);
       border-top-color: #f43f9d;
@@ -74,200 +75,26 @@
       border-radius: 14px; border: 0;
       background: linear-gradient(135deg, #f43f9d, #8b5cf6);
       color: #fff; font-size: 16px; font-weight: 800; text-decoration: none;
-      cursor: pointer; font-family: inherit;
       box-shadow: 0 12px 30px rgba(244, 63, 157, .3);
       transition: transform .16s ease, box-shadow .16s ease;
     }
     .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(244, 63, 157, .38); }
-    .btn.ghost { background: transparent; border: 1px solid rgba(255, 255, 255, .2); box-shadow: none; color: #dbe7f6; }
 
-    .foot { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); color: #7f92ab; font-size: 13px; line-height: 1.9; }
-    .hidden { display: none !important; }
-    .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #34d399; margin-inline-end: 8px; box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: pulse 1.8s infinite; }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
-    .retry-note { margin-top: 14px; font-size: 13px; color: #8ea3bf; }
+    .foot { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); color: #6f819b; font-size: 12.5px; line-height: 1.9; }
   </style>
 </head>
 <body>
   <main class="card">
     <div class="mark"><span>M</span></div>
-    <div class="brand">Workflow Studio</div>
-
-    <div id="loading">
-      <h1>جارٍ تحويلك إلى النظام…</h1>
-      <p>لحظة واحدة، بنفتح لك نسخة المصنع على السيرفر الشغّال.</p>
-      <div class="spinner"></div>
-      <p style="font-size:13px;color:#7f92ab"><span class="pulse"></span>اتصال آمن HTTPS</p>
-    </div>
-
-    <div id="offline" class="hidden">
-      <h1>النظام متوقف مؤقتًا</h1>
-      <p>السيرفر مش شغّال دلوقتي. جرّب تاني بعد شوية،<br>ولو استمرت المشكلة كلّم المهندس المسؤول.</p>
-      <button class="btn" id="retry">إعادة المحاولة</button>
-      <a class="btn ghost hidden" id="direct" href="#">افتح النظام مباشرة</a>
-      <div class="retry-note" id="countdown">هنجرب تلقائيًا خلال <b>20</b> ثانية…</div>
-    </div>
-
-    <div id="fallback" class="hidden">
-      <h1>التحويل بياخد وقت أطول</h1>
-      <p>اضغط الزر تحت عشان تفتح النظام مباشرة.</p>
-      <a id="go" class="btn" href="#">افتح الاستوديو</a>
-    </div>
-
+    <div class="brand">MEGA</div>
+    <h1>MEGA Workflow Studio</h1>
+    <p>جاري تحويلك إلى النسخة السحابية الجديدة...<br>لو التحويل ما اشتغلش، دوس الزرار تحت.</p>
+    <div class="spinner" aria-hidden="true"></div>
+    <a class="btn" href="https://mega-workflow-studio.vercel.app/">افتح التطبيق الآن</a>
     <div class="foot">
-      MEGA Workflow Studio &nbsp;·&nbsp; نظام إدارة مسارات التشغيل والصور<br>
-      رابط ثابت ومجاني — بيفتح دائمًا النسخة الشغالة
+      رابط دائم يعمل من أي جهاز — بدون الحاجة لتشغيل جهاز المصنع.<br>
+      احتفظ بالرابط الجديد في المفضلة.
     </div>
   </main>
-
-  <script>
-    (function () {
-      var loading = document.getElementById('loading');
-      var offline = document.getElementById('offline');
-      var fallback = document.getElementById('fallback');
-      var go = document.getElementById('go');
-      var direct = document.getElementById('direct');
-      var retry = document.getElementById('retry');
-      var countdown = document.getElementById('countdown');
-      var LAST_KEY = 'mega.lastGoodUrl';
-      var timer = null;
-
-      function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-
-      function showLoading() {
-        if (timer) { clearInterval(timer); timer = null; }
-        fallback.classList.add('hidden');
-        offline.classList.add('hidden');
-        loading.classList.remove('hidden');
-      }
-
-      function showFallback(url) {
-        loading.classList.add('hidden');
-        offline.classList.add('hidden');
-        fallback.classList.remove('hidden');
-        go.href = url;
-      }
-
-      function showOffline(url) {
-        loading.classList.add('hidden');
-        fallback.classList.add('hidden');
-        offline.classList.remove('hidden');
-        if (url) {
-          direct.href = url;
-          direct.classList.remove('hidden');
-        }
-        var left = 20;
-        countdown.innerHTML = 'هنجرب تلقائيًا خلال <b>20</b> ثانية…';
-        if (timer) clearInterval(timer);
-        timer = setInterval(function () {
-          left -= 1;
-          if (left <= 0) {
-            clearInterval(timer);
-            timer = null;
-            boot();
-            return;
-          }
-          countdown.innerHTML = 'هنجرب تلقائيًا خلال <b>' + left + '</b> ثانية…';
-        }, 1000);
-      }
-
-      function readTarget() {
-        var extra = '';
-        try { extra = new URLSearchParams(location.search).get('to') || ''; } catch (e) { extra = ''; }
-        if (extra.charAt(0) !== '/') extra = '';
-        return extra.replace(/^\/+/, '');
-      }
-
-      function normalize(text) {
-        var url = (text || '').trim().split(/\s+/)[0];
-        if (!/^https:\/\/[a-z0-9-]+\.(trycloudflare\.com|ngrok-free\.dev|ngrok-free\.app)\/?$/i.test(url)) throw new Error('bad url');
-        return url.replace(/\/+$/, '');
-      }
-
-      function fetchUrl(attempt) {
-        return fetch('current-url.txt?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) throw new Error('no file');
-            return res.text();
-          })
-          .then(normalize)
-          .then(function (url) {
-            try { localStorage.setItem(LAST_KEY, url); } catch (e) {}
-            return url;
-          })
-          .catch(function (err) {
-            if (attempt < 2) {
-              return sleep(1200).then(function () { return fetchUrl(attempt + 1); });
-            }
-            var cached = '';
-            try { cached = localStorage.getItem(LAST_KEY) || ''; } catch (e) {}
-            if (cached) {
-              try { return normalize(cached); } catch (e) {}
-            }
-            throw err;
-          });
-      }
-
-      function probe(base) {
-        // ngrok's free plan answers every browser request (even images) with
-        // its own HTML notice until the visitor passes it once. An image probe
-        // would therefore always fail, so go straight to the tunnel for ngrok
-        // URLs and let the visitor click through the one-time notice.
-        if (/ngrok-free\.(dev|app)/i.test(base)) return Promise.resolve(true);
-        return new Promise(function (resolve) {
-          var img = new Image();
-          var settled = false;
-          var done = function (ok) {
-            if (settled) return;
-            settled = true;
-            resolve(ok);
-          };
-          setTimeout(function () { done(false); }, 7000);
-          img.onload = function () { done(true); };
-          img.onerror = function () { done(false); };
-          img.src = base + '/assets/favicon.png?t=' + Date.now();
-        });
-      }
-
-      function tryProbe(base, attempt) {
-        return probe(base).then(function (ok) {
-          if (ok) return true;
-          if (attempt < 2) {
-            return sleep(2000).then(function () { return tryProbe(base, attempt + 1); });
-          }
-          return false;
-        });
-      }
-
-      function boot() {
-        showLoading();
-        var extra = readTarget();
-
-        fetchUrl(0)
-          .then(function (base) {
-            var target = base + '/' + extra;
-            go.href = target;
-            direct.href = target;
-
-            tryProbe(base, 0).then(function (ok) {
-              if (ok) {
-                location.replace(target);
-                return;
-              }
-              // The tunnel answers but is slow: offer a direct button first.
-              showFallback(target);
-              setTimeout(function () {
-                // If still on this page after 6s, fall back to the retry screen.
-                if (!fallback.classList.contains('hidden')) showOffline(target);
-              }, 6000);
-            });
-          })
-          .catch(function () { showOffline(''); });
-      }
-
-      retry.addEventListener('click', boot);
-      boot();
-    })();
-  </script>
 </body>
 </html>
